@@ -8,11 +8,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { Calculator, ImageIcon, Smartphone, Monitor, Camera } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Calculator, ImageIcon, Smartphone, Monitor, Camera, ArrowUpDown, RotateCcw } from "lucide-react"
 
 export default function Component() {
   const [width, setWidth] = useState<string>("1920")
   const [height, setHeight] = useState<string>("1080")
+  const [fixedDimension, setFixedDimension] = useState<"width" | "height">("width")
   const [ratio, setRatio] = useState<{ decimal: number; fraction: string; common: string | null }>({
     decimal: 0,
     fraction: "",
@@ -75,9 +78,21 @@ export default function Component() {
   }
 
   const setCommonRatio = (targetRatio: number, name: string) => {
-    const w = Number.parseFloat(width) || 1920
-    const newHeight = Math.round(w / targetRatio)
-    setHeight(newHeight.toString())
+    if (fixedDimension === "width") {
+      const w = Number.parseFloat(width) || 1920
+      const newHeight = Math.round(w / targetRatio)
+      setHeight(newHeight.toString())
+    } else {
+      const h = Number.parseFloat(height) || 1080
+      const newWidth = Math.round(h * targetRatio)
+      setWidth(newWidth.toString())
+    }
+  }
+
+  const switchDimensions = () => {
+    const tempWidth = width
+    setWidth(height)
+    setHeight(tempWidth)
   }
 
   return (
@@ -107,32 +122,60 @@ export default function Component() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="width" className="text-gray-300">
-                    Width (px)
-                  </Label>
-                  <Input
-                    id="width"
-                    type="text"
-                    value={width}
-                    onChange={handleWidthChange}
-                    placeholder="1920"
-                    className="text-lg bg-gray-700 border-gray-600 text-white placeholder-gray-400"
-                  />
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="width" className="text-gray-300">
+                      Width (px)
+                    </Label>
+                    <Input
+                      id="width"
+                      type="text"
+                      value={width}
+                      onChange={handleWidthChange}
+                      placeholder="1920"
+                      className="text-lg bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="height" className="text-gray-300">
+                      Height (px)
+                    </Label>
+                    <Input
+                      id="height"
+                      type="text"
+                      value={height}
+                      onChange={handleHeightChange}
+                      placeholder="1080"
+                      className="text-lg bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="height" className="text-gray-300">
-                    Height (px)
-                  </Label>
-                  <Input
-                    id="height"
-                    type="text"
-                    value={height}
-                    onChange={handleHeightChange}
-                    placeholder="1080"
-                    className="text-lg bg-gray-700 border-gray-600 text-white placeholder-gray-400"
-                  />
+                
+                {/* Controls */}
+                <div className="flex items-center gap-3">
+                  <Button
+                    onClick={switchDimensions}
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center gap-2 bg-gray-700 border-gray-600 text-gray-300 hover:bg-gray-600 hover:text-white"
+                  >
+                    <ArrowUpDown className="h-4 w-4" />
+                    Switch
+                  </Button>
+                  
+                  <div className="flex items-center gap-2">
+                    <Label className="text-sm text-gray-400">Fix:</Label>
+                    <Select value={fixedDimension} onValueChange={(value: "width" | "height") => setFixedDimension(value)}>
+                      <SelectTrigger className="w-24 h-8 bg-gray-700 border-gray-600 text-gray-300 [&>span]:text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectItem value="width" className="text-gray-300 hover:bg-gray-600">Width</SelectItem>
+                        <SelectItem value="height" className="text-gray-300 hover:bg-gray-600">Height</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
               </div>
 
@@ -169,7 +212,7 @@ export default function Component() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">Common Aspect Ratios</CardTitle>
               <CardDescription className="text-gray-400">
-                Click on a ratio to apply it to your current width
+                Click on a ratio to apply it based on your fixed dimension
               </CardDescription>
             </CardHeader>
             <CardContent>
