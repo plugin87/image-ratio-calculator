@@ -1,0 +1,197 @@
+# Product Requirements Document (PRD)
+## Image Ratio Calculator
+
+### Project Overview
+**Product Name:** Image Ratio Calculator  
+**Version:** 0.1.0  
+**Date:** July 29, 2025  
+**Owner:** designlazyyy  
+
+### Executive Summary
+The Image Ratio Calculator is a web-based tool that helps users calculate and visualize aspect ratios for images. It provides an intuitive interface to input image dimensions and automatically calculates the aspect ratio in multiple formats while identifying common aspect ratios used across different platforms and devices.
+
+### Problem Statement
+Designers, photographers, and content creators often need to:
+- Calculate aspect ratios for images to ensure proper display across different platforms
+- Identify whether their image dimensions match common aspect ratios
+- Quickly adjust dimensions to fit standard ratios
+- Visualize how their images will appear with specific aspect ratios
+
+### Target Users
+- **Primary Users:**
+  - Graphic designers and digital artists
+  - Photographers and content creators
+  - Web developers and UI/UX designers
+  - Social media managers
+
+- **Secondary Users:**
+  - Students learning about aspect ratios
+  - Anyone working with digital images
+
+### Product Goals
+1. **Simplicity:** Provide an easy-to-use interface for aspect ratio calculations
+2. **Accuracy:** Deliver precise calculations with fraction simplification
+3. **Recognition:** Identify and suggest common aspect ratios
+4. **Visualization:** Offer visual representation of calculated ratios
+5. **Efficiency:** Enable quick adjustments to standard ratios
+
+### Core Features
+
+#### 1. Dimension Input System
+- **Requirement:** Accept width and height inputs in pixels
+- **Validation:** Only allow positive numeric values (integers and decimals)
+- **Default Values:** Pre-populated with 1920x1080 (16:9 HD)
+- **Real-time Calculation:** Update results immediately on input change
+
+#### 2. Aspect Ratio Calculation Engine
+- **Decimal Ratio:** Calculate precise decimal representation (w/h)
+- **Fraction Simplification:** Use GCD algorithm to simplify ratios
+- **Format:** Display as "width:height" format
+- **Precision:** Show decimal values to 3 decimal places
+
+#### 3. Common Ratio Recognition
+- **Database:** Predefined list of 8 common aspect ratios:
+  - 16:9 (Widescreen, HD Video)
+  - 4:3 (Traditional TV, iPad)
+  - 3:2 (35mm Film, DSLR)
+  - 1:1 (Square, Instagram)
+  - 21:9 (Ultra-wide)
+  - 5:4 (Large Format)
+  - 9:16 (Vertical, Stories)
+  - 2:3 (Portrait)
+- **Matching Algorithm:** Use tolerance of 0.01 for ratio matching
+- **Visual Indicators:** Highlight matching common ratios
+
+#### 4. Quick Ratio Application
+- **One-click Application:** Click any common ratio to apply it
+- **Preservation Logic:** Keep current width, calculate new height
+- **Instant Update:** Immediately reflect changes in all displays
+
+#### 5. Visual Representation
+- **Preview Box:** Show proportional representation of the aspect ratio
+- **Responsive Design:** Scale appropriately within container
+- **Information Display:** Show dimensions, ratio, and common name
+- **Styling:** Gradient background with overlay text
+
+#### 6. User Interface Components
+- **Design System:** Utilize shadcn/ui component library
+- **Theme:** Dark theme with gray/blue color scheme
+- **Typography:** Clear, readable fonts with proper hierarchy
+- **Icons:** Lucide React icons for visual context
+- **Responsive:** Mobile-friendly layout with grid system
+
+### Technical Specifications
+
+#### Technology Stack
+- **Framework:** Next.js 15.2.4 with React 19
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS 3.4.17
+- **UI Components:** Radix UI primitives with shadcn/ui
+- **Icons:** Lucide React
+- **Build Tool:** Next.js built-in bundler
+
+#### Architecture
+- **Client-side Application:** Full client-side rendering
+- **Component Structure:** Single main component with hooks
+- **State Management:** React useState and useEffect
+- **Calculation Logic:** Pure functions for mathematical operations
+
+#### Performance Requirements
+- **Load Time:** < 2 seconds initial load
+- **Calculation Speed:** Instant response to input changes
+- **Memory Usage:** Minimal memory footprint
+- **Browser Support:** Modern browsers (Chrome, Firefox, Safari, Edge)
+
+### User Experience Requirements
+
+#### Usability
+- **Learning Curve:** Intuitive interface requiring no tutorial
+- **Accessibility:** Keyboard navigation and screen reader support
+- **Error Handling:** Graceful handling of invalid inputs
+- **Feedback:** Clear visual feedback for all interactions
+
+#### Visual Design
+- **Color Scheme:** Dark theme with blue accents
+- **Layout:** Two-column responsive grid
+- **Typography:** Clear contrast and readable font sizes
+- **Spacing:** Consistent padding and margins
+- **Visual Hierarchy:** Clear information organization
+
+### Functional Requirements
+
+#### Input Validation
+- Accept only numeric values (including decimals)
+- Prevent negative values
+- Handle empty inputs gracefully
+- Clear invalid characters automatically
+
+#### Calculation Accuracy
+- Use JavaScript's built-in precision for calculations
+- Implement proper GCD algorithm for fraction simplification
+- Round decimal displays to 3 places
+- Maintain precision in internal calculations
+
+#### Common Ratio Matching
+- Compare calculated ratio against predefined list
+- Use tolerance-based matching (±0.01)
+- Display match status clearly
+- Update matching status in real-time
+
+### Non-Functional Requirements
+
+#### Performance
+- **Response Time:** < 100ms for calculations
+- **Scalability:** Handle concurrent users efficiently
+- **Reliability:** 99.9% uptime when deployed
+
+#### Security
+- **Input Sanitization:** Validate all user inputs
+- **XSS Prevention:** Proper handling of user data
+- **No Sensitive Data:** No user data storage or transmission
+
+#### Maintainability
+- **Code Quality:** TypeScript for type safety
+- **Component Architecture:** Modular, reusable components
+- **Documentation:** Clear code comments and documentation
+- **Testing:** Unit tests for calculation functions
+
+### Dependencies
+- **Core Dependencies:** 41 production dependencies
+- **UI Framework:** Complete Radix UI component set
+- **Form Handling:** React Hook Form with Zod validation
+- **Styling:** Tailwind CSS with animations
+- **Icons:** Lucide React icon library
+- **Development:** TypeScript and Next.js toolchain
+
+### Success Metrics
+- **User Engagement:** Time spent using the calculator
+- **Accuracy:** Error-free calculations
+- **Usability:** User task completion rate
+- **Performance:** Page load and interaction response times
+
+### Future Enhancements
+- **Batch Processing:** Calculate multiple image ratios
+- **Export Functionality:** Save calculations as PDF/CSV
+- **Custom Ratios:** Allow users to save custom ratios
+- **Image Upload:** Direct image file analysis
+- **Advanced Calculations:** Crop suggestions and resizing
+- **Mobile App:** Native mobile application
+
+### Constraints and Assumptions
+- **Browser Dependencies:** Requires JavaScript-enabled modern browser
+- **Internet Connection:** Required for initial load and assets
+- **No Backend:** Purely client-side application
+- **Single Language:** English interface only
+- **No User Accounts:** No authentication or user data storage
+
+### Risk Assessment
+- **Low Risk:** Simple calculation-based application
+- **Technical Risk:** Minimal due to stable technology stack
+- **User Risk:** Low learning curve reduces adoption barriers
+- **Maintenance Risk:** Well-documented codebase with clear structure
+
+---
+
+**Document Version:** 1.0  
+**Last Updated:** July 29, 2025  
+**Next Review:** As needed for feature updates
